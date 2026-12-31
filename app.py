@@ -1,31 +1,34 @@
 from flask import Flask, request, jsonify
 from downloader import download_youtube_video
-from inference import run_inference_on_video
+from inference_batch import analyze_video as run_analysis
 import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 PORT = int(os.environ.get("PORT", 5000))
 app = Flask(__name__)
 
 @app.route('/analyze', methods=['POST'])
-def analyze_video():
+def handle_analyze_request():
     data = request.json
     video_url = data.get('video_url')
     if not video_url:
         return jsonify({"error": "No video_url provided"}), 400
-    
-    # Step 1: Download the video
+
     try:
+        # Step 1: Download the video
         video_path = download_youtube_video(video_url)
     except Exception as e:
         return jsonify({"error": f"Failed to download video: {str(e)}"}), 500
-    
-    # Step 2: Run inference on the downloaded video
+
     try:
-        results = run_inference_on_video(video_path)
+        # Step 2: Run full video analysis pipeline
+        results = run_analysis(video_path)
     except Exception as e:
         return jsonify({"error": f"Inference failed: {str(e)}"}), 500
-    
-    # Step 3: Return your results (adjust this to your use case)
+
     return jsonify({"results": results})
 
 if __name__ == '__main__':

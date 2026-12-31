@@ -1,8 +1,29 @@
-/output/
-/inference_results/
-/config/
-video.mp4
-config.py
+# Environment variables
 .env
-cookies.txt 
-cookies.b64
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific
+output_images/
+results_dir/
+downloads/
+output_crops/
+*.mp4
+
+# OS
+.DS_Store
+Thumbs.db

@@ -2,3 +2,7 @@ Flask==2.3.2
 opencv-python-headless
 roboflow
 pytube
+yt-dlp
+openai
+cloudinary
+python-dotenv
