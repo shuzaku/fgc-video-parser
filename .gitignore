@@ -1,6 +1,11 @@
 # Environment variables
 .env
 
+# Cookies and local settings
+cookies.txt
+cookies.b64
+config.py
+
 # Python
 __pycache__/
 *.py[cod]
